@@ -16,64 +16,41 @@
             justify-content: center;
             align-items: center;
             text-align: center;
-            padding: 20px;
+            overflow: hidden;
         }
 
-        .logo-container {
-            margin-bottom: 30px;
-        }
-
-        .algeria-flag {
+        .logos {
             display: flex;
-            justify-content: center;
+            flex-direction: column;
+            align-items: center;
+            gap: 10px;
             margin-bottom: 20px;
         }
 
-        .flag-part {
-            width: 40px;
-            height: 25px;
-            margin: 0 2px;
+        .logos img {
+            height: 150px;
+            width: auto;
         }
 
-        .green { background-color: #006233; }
-        .white { background-color: white; }
-        .red { background-color: #d21034; }
+        .logos img:first-child {
+    height: 300px;
+}
+
+        .logo-small {
+            height: 80px;
+        }
 
         h1 {
             font-size: 26px;
             margin-bottom: 10px;
-            text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.3);
+            animation: fadeInDown 1.5s ease;
         }
 
         p {
             font-size: 16px;
             margin-bottom: 30px;
             color: #d0ffd5;
-            max-width: 500px;
-            line-height: 1.6;
-        }
-
-        .campaign-info {
-            background: rgba(255, 255, 255, 0.1);
-            padding: 15px;
-            border-radius: 10px;
-            margin-bottom: 30px;
-            max-width: 500px;
-        }
-
-        .campaign-stats {
-            display: flex;
-            justify-content: center;
-            gap: 15px;
-            margin-bottom: 20px;
-            flex-wrap: wrap;
-        }
-
-        .stat {
-            background: rgba(255, 255, 255, 0.2);
-            padding: 10px 15px;
-            border-radius: 8px;
-            font-size: 14px;
+            animation: fadeInUp 2s ease;
         }
 
         button {
@@ -86,7 +63,7 @@
             cursor: pointer;
             transition: all 0.3s ease;
             box-shadow: 0 4px 10px rgba(0,0,0,0.3);
-            margin-top: 10px;
+            animation: pulse 2s infinite;
         }
 
         button:hover {
@@ -99,42 +76,42 @@
             bottom: 15px;
             font-size: 13px;
             color: #c8e6c9;
+            animation: fadeIn 2.5s ease;
         }
 
-        .tree-animation {
-            font-size: 60px;
-            margin-bottom: 20px;
-            animation: grow 2s infinite alternate;
+        @keyframes fadeIn {
+            from { opacity: 0; }
+            to { opacity: 1; }
         }
 
-        @keyframes grow {
-            from { transform: scale(0.9); }
-            to { transform: scale(1.1); }
+        @keyframes fadeInDown {
+            from { transform: translateY(-20px); opacity: 0; }
+            to { transform: translateY(0); opacity: 1; }
+        }
+
+        @keyframes fadeInUp {
+            from { transform: translateY(20px); opacity: 0; }
+            to { transform: translateY(0); opacity: 1; }
+        }
+
+        @keyframes pulse {
+            0%, 100% { box-shadow: 0 0 10px #4caf50; }
+            50% { box-shadow: 0 0 20px #81c784; }
         }
     </style>
 </head>
 <body>
-    <div class="tree-animation">🌳</div>
-    
-    <div class="algeria-flag">
-        <div class="flag-part green"></div>
-        <div class="flag-part white"></div>
-        <div class="flag-part red"></div>
+    <div class="logos">
+        <!-- شعار الجمهورية الجزائرية -->
+        <img src="https://i0.wp.com/ksalogo.com/wp-content/uploads/2025/07/Peoples-Democratic-Republic-of-Algeria.png?fit=1000%2C1000&ssl=1" alt="شعار الجمهورية الجزائرية" title="الجمهورية الجزائرية الديمقراطية الشعبية">
+        <!-- شعار ولاية الجزائر -->
+        <img src="https://upload.wikimedia.org/wikipedia/commons/8/83/Coat_of_arms_of_Algiers.svg" alt="شعار ولاية الجزائر" class="logo-small" title="ولاية الجزائر">
     </div>
-    
+
     <h1>🌳 الحملة الوطنية للتشجير 2025-2026 🌳</h1>
     <p>ولاية الجزائر | انخراطاً في المبادرة الوطنية لغرس مليون شجرة 🌱</p>
-    
-    <div class="campaign-info">
-        <p>تحت إشراف السيد الوزير والي ولاية الجزائر</p>
-        <div class="campaign-stats">
-            <div class="stat">🎯 مليون شجرة</div>
-            <div class="stat">🗓️ 25 أكتوبر</div>
-            <div class="stat">🏘️ 14 مقاطعة</div>
-        </div>
-    </div>
-    
-    <button onclick="window.location.href='main.html'">دخول إلى التطبيق</button>
+
+    <button onclick="window.location.href='main.html'">دخول إلى التطبيقية</button>
 
     <div class="footer">ديوان السيد الوزير والي ولاية الجزائر</div>
 </body>
