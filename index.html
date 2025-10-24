@@ -1,0 +1,141 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>الحملة الوطنية للتشجير - ولاية الجزائر</title>
+    <style>
+        body {
+            margin: 0;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: linear-gradient(135deg, #0d3b1e, #1b5e20);
+            color: white;
+            height: 100vh;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            text-align: center;
+            padding: 20px;
+        }
+
+        .logo-container {
+            margin-bottom: 30px;
+        }
+
+        .algeria-flag {
+            display: flex;
+            justify-content: center;
+            margin-bottom: 20px;
+        }
+
+        .flag-part {
+            width: 40px;
+            height: 25px;
+            margin: 0 2px;
+        }
+
+        .green { background-color: #006233; }
+        .white { background-color: white; }
+        .red { background-color: #d21034; }
+
+        h1 {
+            font-size: 26px;
+            margin-bottom: 10px;
+            text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.3);
+        }
+
+        p {
+            font-size: 16px;
+            margin-bottom: 30px;
+            color: #d0ffd5;
+            max-width: 500px;
+            line-height: 1.6;
+        }
+
+        .campaign-info {
+            background: rgba(255, 255, 255, 0.1);
+            padding: 15px;
+            border-radius: 10px;
+            margin-bottom: 30px;
+            max-width: 500px;
+        }
+
+        .campaign-stats {
+            display: flex;
+            justify-content: center;
+            gap: 15px;
+            margin-bottom: 20px;
+            flex-wrap: wrap;
+        }
+
+        .stat {
+            background: rgba(255, 255, 255, 0.2);
+            padding: 10px 15px;
+            border-radius: 8px;
+            font-size: 14px;
+        }
+
+        button {
+            background-color: #4caf50;
+            border: none;
+            color: white;
+            padding: 15px 35px;
+            font-size: 18px;
+            border-radius: 10px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            box-shadow: 0 4px 10px rgba(0,0,0,0.3);
+            margin-top: 10px;
+        }
+
+        button:hover {
+            background-color: #45a049;
+            transform: scale(1.05);
+        }
+
+        .footer {
+            position: absolute;
+            bottom: 15px;
+            font-size: 13px;
+            color: #c8e6c9;
+        }
+
+        .tree-animation {
+            font-size: 60px;
+            margin-bottom: 20px;
+            animation: grow 2s infinite alternate;
+        }
+
+        @keyframes grow {
+            from { transform: scale(0.9); }
+            to { transform: scale(1.1); }
+        }
+    </style>
+</head>
+<body>
+    <div class="tree-animation">🌳</div>
+    
+    <div class="algeria-flag">
+        <div class="flag-part green"></div>
+        <div class="flag-part white"></div>
+        <div class="flag-part red"></div>
+    </div>
+    
+    <h1>🌳 الحملة الوطنية للتشجير 2025-2026 🌳</h1>
+    <p>ولاية الجزائر | انخراطاً في المبادرة الوطنية لغرس مليون شجرة 🌱</p>
+    
+    <div class="campaign-info">
+        <p>تحت إشراف السيد الوزير والي ولاية الجزائر</p>
+        <div class="campaign-stats">
+            <div class="stat">🎯 مليون شجرة</div>
+            <div class="stat">🗓️ 25 أكتوبر</div>
+            <div class="stat">🏘️ 14 مقاطعة</div>
+        </div>
+    </div>
+    
+    <button onclick="window.location.href='main.html'">دخول إلى التطبيق</button>
+
+    <div class="footer">ديوان السيد الوزير والي ولاية الجزائر</div>
+</body>
+</html>

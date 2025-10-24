@@ -1,0 +1,243 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>الحملة الوطنية للتشجير - ولاية الجزائر</title>
+    <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" />
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div class="mobile-app">
+        <div class="app-header">
+            <div class="official-badge">ديوان السيد الوزير والي ولاية الجزائر</div>
+            <div class="algeria-flag">
+                <div class="flag-part green"></div>
+                <div class="flag-part white"></div>
+                <div class="flag-part red"></div>
+            </div>
+            <h1 class="app-title">🌳 الحملة الوطنية للتشجير 🌳</h1>
+            <h2 class="app-subtitle">ولاية الجزائر 2025-2026</h2>
+            <div class="minister-name">تحت إشراف السيد الوزير والي ولاية الجزائر</div>
+            
+            <div class="campaign-highlights">
+                <div class="highlight">🎯 مليون شجرة</div>
+                <div class="highlight">🗓️ 25 أكتوبر</div>
+                <div class="highlight">⏰ 08:30 ص</div>
+                <div class="highlight">🏘️ 14 مقاطعة</div>
+            </div>
+            
+            <div class="tree-decoration"></div>
+        </div>
+        
+        <div class="app-content">
+            <div class="tab-navigation">
+                <button class="tab-btn active" data-tab="info">
+                    <i class="fas fa-info-circle tab-icon"></i>
+                    <span>معلومات</span>
+                </button>
+                <button class="tab-btn" data-tab="locations">
+                    <i class="fas fa-map-marker-alt tab-icon"></i>
+                    <span>المواقع</span>
+                </button>
+                <button class="tab-btn" data-tab="map">
+                    <i class="fas fa-map tab-icon"></i>
+                    <span>الخريطة</span>
+                </button>
+                <button class="tab-btn" data-tab="goals">
+                    <i class="fas fa-bullseye tab-icon"></i>
+                    <span>الأهداف</span>
+                </button>
+            </div>
+            
+            <div class="tab-content">
+                <!-- معلومات الحملة -->
+                <div class="tab-pane active" id="info">
+                    <div class="tab-section">
+                        <div class="scrollable-content">
+                            <div class="initiative-banner">
+                                <h3>🔄 انخراطاً في المبادرة الوطنية</h3>
+                                <p>لتعزيز الغطاء النباتي وترسيخ ثقافة المحافظة على البيئة</p>
+                            </div>
+                            
+                            <div class="campaign-dates">
+                                <div class="date-item">
+                                    <div class="date-icon">🗓️</div>
+                                    <div class="date-text">السبت</div>
+                                    <div class="date-detail">25 أكتوبر 2025</div>
+                                </div>
+                                <div class="date-item">
+                                    <div class="date-icon">⏰</div>
+                                    <div class="date-text">08:30</div>
+                                    <div class="date-detail">صباحاً</div>
+                                </div>
+                                <div class="date-item">
+                                    <div class="date-icon">🌱</div>
+                                    <div class="date-text">31 مارس</div>
+                                    <div class="date-detail">2026 نهاية</div>
+                                </div>
+                            </div>
+                            
+                            <div class="stats-container">
+                                <div class="stat-item">
+                                    <div class="stat-icon">🏘️</div>
+                                    <div class="stat-number">14</div>
+                                    <div class="stat-label">مقاطعة إدارية</div>
+                                </div>
+                                <div class="stat-item">
+                                    <div class="stat-icon">🏛️</div>
+                                    <div class="stat-number">57</div>
+                                    <div class="stat-label">بلدية</div>
+                                </div>
+                                <div class="stat-item">
+                                    <div class="stat-icon">📍</div>
+                                    <div class="stat-number">142</div>
+                                    <div class="stat-label">موقع غرس</div>
+                                </div>
+                                <div class="stat-item">
+                                    <div class="stat-icon">🌳</div>
+                                    <div class="stat-number">1M</div>
+                                    <div class="stat-label">شجرة</div>
+                                </div>
+                            </div>
+                            
+                            <div class="goal-card">
+                                <div class="goal-header">
+                                    <div class="goal-icon">🌍</div>
+                                    <div class="goal-title">الرؤية الوطنية</div>
+                                </div>
+                                <div class="goal-description">
+                                    تهدف الحملة إلى غرس مليون شجرة عبر مختلف ولايات الوطن، للمساهمة في تعزيز الغطاء النباتي ومكافحة التصحر وتحسين جودة الهواء.
+                                </div>
+                                <div class="progress-bar">
+                                    <div class="progress-fill" style="width: 25%"></div>
+                                </div>
+                            </div>
+                            
+                            <div class="scroll-indicator">
+                                <i class="fas fa-chevron-down"></i> مرر للأسفل للمزيد <i class="fas fa-chevron-down"></i>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- قائمة المواقع -->
+                <div class="tab-pane" id="locations">
+                    <div class="tab-section">
+                        <div class="search-box">
+                            <input type="text" id="searchInput" placeholder="🔍 ابحث عن مقاطعة، بلدية أو موقع...">
+                            <i class="fas fa-search search-icon"></i>
+                        </div>
+                        
+                        <div class="district-count" id="districtCount">عرض جميع المقاطعات (14)</div>
+                        
+                        <div class="scrollable-content">
+                            <div class="districts-list" id="districtsList">
+                                <!-- سيتم ملؤها بالجافاسكريبت -->
+                            </div>
+                            
+                            <div class="location-count" id="locationCount">إجمالي مواقع الغرس: 142 موقع</div>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- الخريطة -->
+                <div class="tab-pane" id="map">
+                    <div class="tab-section">
+                        <div class="map-container" id="mapContainer"></div>
+                        <div class="map-controls">
+                            <button class="map-btn" id="zoomIn">
+                                <i class="fas fa-plus"></i>
+                            </button>
+                            <button class="map-btn" id="zoomOut">
+                                <i class="fas fa-minus"></i>
+                            </button>
+                            <button class="map-btn" id="currentLocation">
+                                <i class="fas fa-location-arrow"></i>
+                            </button>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- أهداف الحملة -->
+                <div class="tab-pane" id="goals">
+                    <div class="tab-section">
+                        <div class="scrollable-content">
+                            <div class="goals-container">
+                                <div class="goal-card">
+                                    <div class="goal-header">
+                                        <div class="goal-icon">🌿</div>
+                                        <div class="goal-title">تعزيز الغطاء النباتي</div>
+                                    </div>
+                                    <div class="goal-description">
+                                        زيادة المساحات الخضراء في المناطق الحضرية والريفية لتحسين جودة الحياة والبيئة.
+                                    </div>
+                                    <div class="progress-bar">
+                                        <div class="progress-fill" style="width: 40%"></div>
+                                    </div>
+                                </div>
+                                
+                                <div class="goal-card">
+                                    <div class="goal-header">
+                                        <div class="goal-icon">🌳</div>
+                                        <div class="goal-title">مكافحة التصحر</div>
+                                    </div>
+                                    <div class="goal-description">
+                                        الحد من تآكل التربة وزحف الرمال من خلال إنشاء أحزمة خضراء حول المدن والمناطق المهددة.
+                                    </div>
+                                    <div class="progress-bar">
+                                        <div class="progress-fill" style="width: 30%"></div>
+                                    </div>
+                                </div>
+                                
+                                <div class="goal-card">
+                                    <div class="goal-header">
+                                        <div class="goal-icon">🏭</div>
+                                        <div class="goal-title">تحسين جودة الهواء</div>
+                                    </div>
+                                    <div class="goal-description">
+                                        امتصاص الملوثات والغبار من الجو وإنتاج الأكسجين لتحسين صحة السكان.
+                                    </div>
+                                    <div class="progress-bar">
+                                        <div class="progress-fill" style="width: 50%"></div>
+                                    </div>
+                                </div>
+                                
+                                <div class="goal-card">
+                                    <div class="goal-header">
+                                        <div class="goal-icon">👥</div>
+                                        <div class="goal-title">التوعية البيئية</div>
+                                    </div>
+                                    <div class="goal-description">
+                                        ترسيخ ثقافة المحافظة على البيئة وغرس قيم المسؤولية المجتمعية لدى المواطنين.
+                                    </div>
+                                    <div class="progress-bar">
+                                        <div class="progress-fill" style="width: 70%"></div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+        
+        <div class="app-footer">
+            <div class="hashtags">
+                <span class="hashtag">#الحملة_الوطنية_للتشجير</span>
+                <span class="hashtag">#ولاية_الجزائر</span>
+                <span class="hashtag">#اليوم_الوطني_للشجرة</span>
+                <span class="hashtag">#غرس_مليون_شجرة</span>
+                <span class="hashtag">#الجزائر_الخضراء</span>
+            </div>
+            <p>ولاية الجزائر - 2025</p>
+        </div>
+    </div>
+
+    <div class="notification" id="notification"></div>
+
+    <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
+    <script src="script.js"></script>
+</body>
+</html>

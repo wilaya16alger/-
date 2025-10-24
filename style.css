@@ -1,0 +1,563 @@
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+}
+
+:root {
+    --primary: #1b5e20;
+    --secondary: #4caf50;
+    --accent: #ff9800;
+    --light: #f8fdf8;
+    --dark: #0d3b1e;
+}
+
+body {
+    background: linear-gradient(135deg, var(--dark) 0%, var(--primary) 100%);
+    color: #333;
+    min-height: 100vh;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    padding: 10px;
+}
+
+.mobile-app {
+    width: 100%;
+    max-width: 100%;
+    background: white;
+    border-radius: 20px;
+    overflow: hidden;
+    box-shadow: 0 15px 35px rgba(0, 0, 0, 0.3);
+    display: flex;
+    flex-direction: column;
+    position: relative;
+    height: 95vh;
+}
+
+.app-header {
+    background: linear-gradient(135deg, var(--primary) 0%, var(--secondary) 100%);
+    color: white;
+    padding: 12px 15px 8px;
+    text-align: center;
+    position: relative;
+    overflow: hidden;
+    flex-shrink: 0;
+}
+
+.app-header::before {
+    content: "";
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    background: url('data:image/svg+xml;utf8,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100" preserveAspectRatio="none"><path d="M0,0 L100,0 L100,100 Z" fill="rgba(255,255,255,0.1)"/></svg>');
+    background-size: cover;
+}
+
+.algeria-flag {
+    display: flex;
+    justify-content: center;
+    margin-bottom: 5px;
+}
+
+.flag-part {
+    width: 25px;
+    height: 15px;
+    margin: 0 1px;
+}
+
+.green { background-color: #006233; }
+.white { background-color: white; }
+.red { background-color: #d21034; }
+
+.app-title {
+    font-size: 16px;
+    font-weight: bold;
+    margin-bottom: 3px;
+    text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.3);
+    position: relative;
+}
+
+.app-subtitle {
+    font-size: 12px;
+    margin-bottom: 5px;
+    position: relative;
+}
+
+.minister-name {
+    font-size: 10px;
+    margin-top: 3px;
+    position: relative;
+}
+
+.campaign-highlights {
+    display: flex;
+    justify-content: center;
+    gap: 8px;
+    margin-top: 8px;
+    flex-wrap: wrap;
+}
+
+.highlight {
+    background: rgba(255, 255, 255, 0.2);
+    padding: 4px 8px;
+    border-radius: 10px;
+    font-size: 9px;
+    backdrop-filter: blur(5px);
+}
+
+.app-content {
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    overflow: hidden;
+}
+
+.tab-navigation {
+    display: flex;
+    background: var(--light);
+    border-bottom: 1px solid #e0f2e1;
+    flex-shrink: 0;
+}
+
+.tab-btn {
+    flex: 1;
+    padding: 10px 5px;
+    text-align: center;
+    background: none;
+    border: none;
+    font-size: 11px;
+    font-weight: 500;
+    color: var(--primary);
+    cursor: pointer;
+    transition: all 0.3s ease;
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 3px;
+}
+
+.tab-btn.active {
+    color: var(--secondary);
+    font-weight: bold;
+}
+
+.tab-btn.active::after {
+    content: "";
+    position: absolute;
+    bottom: 0;
+    left: 0;
+    right: 0;
+    height: 3px;
+    background: var(--secondary);
+}
+
+.tab-content {
+    flex: 1;
+    overflow: hidden;
+    position: relative;
+}
+
+.tab-pane {
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    padding: 15px;
+    overflow-y: auto;
+    display: none;
+}
+
+.tab-pane.active {
+    display: flex;
+    flex-direction: column;
+}
+
+.tab-section {
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+}
+
+.scrollable-content {
+    flex: 1;
+    overflow-y: auto;
+}
+
+.initiative-banner {
+    background: linear-gradient(135deg, var(--accent) 0%, #ffb74d 100%);
+    color: white;
+    padding: 12px;
+    border-radius: 10px;
+    margin-bottom: 15px;
+    text-align: center;
+    box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+}
+
+.stats-container {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 10px;
+    margin-bottom: 15px;
+}
+
+.stat-item {
+    background: var(--light);
+    border-radius: 10px;
+    padding: 12px 8px;
+    text-align: center;
+    border: 1px solid #e0f2e1;
+    box-shadow: 0 3px 10px rgba(0,0,0,0.05);
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    min-height: 80px;
+}
+
+.stat-icon {
+    font-size: 20px;
+    margin-bottom: 5px;
+    color: var(--primary);
+}
+
+.stat-number {
+    font-size: 16px;
+    font-weight: bold;
+    color: var(--dark);
+    margin-bottom: 3px;
+}
+
+.stat-label {
+    font-size: 11px;
+    color: #666;
+}
+
+.campaign-dates {
+    display: flex;
+    justify-content: space-between;
+    margin: 15px 0;
+    gap: 8px;
+}
+
+.date-item {
+    text-align: center;
+    flex: 1;
+    background: var(--light);
+    padding: 10px 6px;
+    border-radius: 8px;
+    box-shadow: 0 3px 10px rgba(0,0,0,0.05);
+}
+
+.date-icon {
+    font-size: 18px;
+    margin-bottom: 5px;
+}
+
+.date-text {
+    font-size: 12px;
+    font-weight: bold;
+    margin-bottom: 3px;
+}
+
+.date-detail {
+    font-size: 10px;
+    opacity: 0.9;
+}
+
+.search-box {
+    margin-bottom: 15px;
+    position: relative;
+}
+
+.search-box input {
+    width: 100%;
+    padding: 12px 40px 12px 12px;
+    border: 2px solid #c8e6c9;
+    border-radius: 10px;
+    font-size: 13px;
+    background: white;
+    box-shadow: 0 3px 10px rgba(0,0,0,0.05);
+}
+
+.search-icon {
+    position: absolute;
+    left: 12px;
+    top: 50%;
+    transform: translateY(-50%);
+    color: var(--secondary);
+    font-size: 16px;
+}
+
+.districts-list {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+    flex: 1;
+}
+
+.district-card {
+    background: white;
+    border-radius: 10px;
+    padding: 12px;
+    border-right: 4px solid var(--secondary);
+    box-shadow: 0 5px 15px rgba(0,0,0,0.05);
+    transition: all 0.3s ease;
+}
+
+.district-card:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 8px 20px rgba(0,0,0,0.1);
+}
+
+.district-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 8px;
+}
+
+.district-name {
+    font-size: 14px;
+    font-weight: bold;
+    color: var(--primary);
+    display: flex;
+    align-items: center;
+    gap: 6px;
+}
+
+.district-stats {
+    display: flex;
+    gap: 6px;
+}
+
+.district-stat {
+    background: #e8f5e9;
+    padding: 4px 6px;
+    border-radius: 8px;
+    font-size: 10px;
+    color: var(--primary);
+}
+
+.municipality-list {
+    margin-top: 8px;
+}
+
+.municipality-item {
+    padding: 8px 0;
+    border-bottom: 1px solid #f0f0f0;
+}
+
+.municipality-name {
+    font-weight: bold;
+    margin-bottom: 5px;
+    color: var(--dark);
+    font-size: 12px;
+}
+
+.location-details {
+    padding-right: 6px;
+}
+
+.location-item {
+    margin-bottom: 5px;
+    display: flex;
+    align-items: flex-start;
+    gap: 5px;
+    font-size: 11px;
+}
+
+.map-container {
+    flex: 1;
+    border-radius: 10px;
+    overflow: hidden;
+    min-height: 400px;
+}
+
+.goals-container {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+    flex: 1;
+}
+
+.goal-card {
+    background: var(--light);
+    border-radius: 10px;
+    padding: 12px;
+    box-shadow: 0 5px 15px rgba(0,0,0,0.05);
+}
+
+.goal-header {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    margin-bottom: 10px;
+}
+
+.goal-icon {
+    font-size: 22px;
+    color: var(--primary);
+}
+
+.goal-title {
+    font-size: 14px;
+    font-weight: bold;
+    color: var(--primary);
+}
+
+.goal-description {
+    font-size: 12px;
+    color: #555;
+    line-height: 1.4;
+}
+
+.app-footer {
+    background: var(--primary);
+    color: white;
+    padding: 10px 15px;
+    text-align: center;
+    flex-shrink: 0;
+}
+
+.hashtags {
+    display: flex;
+    justify-content: center;
+    gap: 8px;
+    flex-wrap: wrap;
+    margin: 8px 0;
+}
+
+.hashtag {
+    background: rgba(255, 255, 255, 0.2);
+    padding: 4px 8px;
+    border-radius: 10px;
+    font-size: 9px;
+    backdrop-filter: blur(5px);
+}
+
+.tree-decoration {
+    position: absolute;
+    bottom: 0;
+    left: 0;
+    right: 0;
+    height: 20px;
+    background: url('data:image/svg+xml;utf8,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 20"><path d="M0,20 C20,10 30,15 40,10 C50,5 60,15 70,8 C80,1 90,12 100,5 L100,20 L0,20 Z" fill="%234caf50"/></svg>');
+    background-size: cover;
+}
+
+.scroll-indicator {
+    text-align: center;
+    margin-top: 10px;
+    color: var(--secondary);
+    font-size: 10px;
+    animation: bounce 2s infinite;
+}
+
+@keyframes bounce {
+    0%, 20%, 50%, 80%, 100% {
+        transform: translateY(0);
+    }
+    40% {
+        transform: translateY(-5px);
+    }
+    60% {
+        transform: translateY(-3px);
+    }
+}
+
+.official-badge {
+    position: absolute;
+    top: 8px;
+    left: 8px;
+    background: rgba(255, 255, 255, 0.9);
+    padding: 4px 8px;
+    border-radius: 6px;
+    font-size: 9px;
+    color: var(--primary);
+    font-weight: bold;
+}
+
+.map-controls {
+    position: absolute;
+    top: 12px;
+    left: 12px;
+    z-index: 1000;
+    display: flex;
+    gap: 8px;
+}
+
+.map-btn {
+    background: white;
+    border: none;
+    border-radius: 8px;
+    padding: 8px;
+    box-shadow: 0 2px 5px rgba(0,0,0,0.2);
+    color: var(--primary);
+    cursor: pointer;
+    font-size: 14px;
+}
+
+.progress-bar {
+    height: 6px;
+    background: #e0e0e0;
+    border-radius: 3px;
+    margin-top: 8px;
+    overflow: hidden;
+}
+
+.progress-fill {
+    height: 100%;
+    background: var(--secondary);
+    border-radius: 3px;
+    transition: width 0.5s ease;
+}
+
+.notification {
+    position: fixed;
+    top: 12px;
+    left: 50%;
+    transform: translateX(-50%);
+    background: var(--secondary);
+    color: white;
+    padding: 10px 12px;
+    border-radius: 8px;
+    box-shadow: 0 5px 15px rgba(0,0,0,0.2);
+    z-index: 2000;
+    display: none;
+    font-size: 12px;
+}
+
+.district-count {
+    text-align: center;
+    margin: 10px 0;
+    font-size: 12px;
+    color: #666;
+}
+
+.location-count {
+    text-align: center;
+    margin: 10px 0;
+    font-size: 12px;
+    color: #666;
+}
+
+.tab-icon {
+    font-size: 14px;
+}
+
+.empty-state {
+    text-align: center;
+    padding: 25px 12px;
+    color: #666;
+}
+
+.empty-state i {
+    font-size: 35px;
+    margin-bottom: 10px;
+    color: #ccc;
+}
